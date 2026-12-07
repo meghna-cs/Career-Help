@@ -1,0 +1,18 @@
+# Tech careers: technical roles plus UI/UX and product management.
+Data Analyst
+Data Scientist
+Software Developer
+Web Developer
+UI/UX Designer
+Cybersecurity Analyst
+Machine Learning Engineer
+AI Engineer
+Data Engineer
+Cloud Engineer
+DevOps Engineer
+QA Automation Engineer
+Mobile App Developer
+Database Administrator
+Network Engineer
+IT Support Specialist
+Product Manager

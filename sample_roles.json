@@ -1,0 +1,470 @@
+[
+  {
+    "role": "Data Analyst",
+    "summary": "Turns raw business data into tables, charts and recommendations that help teams decide what to do next. Day to day it means SQL, spreadsheets and dashboards.",
+    "education": [
+      "B.E./B.Tech, B.Sc or BCA in any numerate field",
+      "Statistics, maths or computer science helps"
+    ],
+    "must_have_skills": [
+      "SQL",
+      "Excel",
+      "Power BI or Tableau",
+      "Basic statistics"
+    ],
+    "nice_to_have_skills": [
+      "Python (pandas)",
+      "Storytelling with data"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 3,
+        "max": 6
+      },
+      "mid": {
+        "min": 6,
+        "max": 12
+      },
+      "senior": {
+        "min": 12,
+        "max": 25
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co A",
+        "level": "fresher",
+        "salary_lpa": 4.5
+      },
+      {
+        "company": "Example Co B",
+        "level": "mid",
+        "salary_lpa": 9
+      },
+      {
+        "company": "Example Co C",
+        "level": "senior",
+        "salary_lpa": 18
+      }
+    ],
+    "sources": [],
+    "who_its_for": "People who like finding the story hidden in numbers and enjoy explaining it clearly.",
+    "typical_day": [
+      "Pull data with SQL",
+      "Clean it and build dashboards",
+      "Present findings to a manager"
+    ],
+    "career_path": [
+      "Intern",
+      "Data Analyst",
+      "Senior Analyst",
+      "Analytics Manager"
+    ],
+    "first_steps": [
+      "Learn SQL basics with a free course",
+      "Practise Excel pivot tables",
+      "Build one dashboard from a public dataset",
+      "Put it on GitHub or a portfolio page"
+    ],
+    "salary_basis": "Sample text for the demo.",
+    "confidence": "demo",
+    "updated": "2026-11-24",
+    "market": {
+      "as_of": "2026-11-28",
+      "n_listings": 22,
+      "n_with_skills": 17,
+      "top_skills": [
+        {
+          "skill": "SQL",
+          "count": 14
+        },
+        {
+          "skill": "Excel",
+          "count": 12
+        },
+        {
+          "skill": "Power BI",
+          "count": 9
+        },
+        {
+          "skill": "Python",
+          "count": 8
+        },
+        {
+          "skill": "Tableau",
+          "count": 6
+        },
+        {
+          "skill": "Statistics",
+          "count": 5
+        },
+        {
+          "skill": "Communication",
+          "count": 4
+        },
+        {
+          "skill": "Looker",
+          "count": 2
+        }
+      ],
+      "n_with_exp": 19,
+      "fresher_friendly": 7,
+      "companies": [
+        {
+          "company": "Example Co A",
+          "count": 3
+        },
+        {
+          "company": "Example Co B",
+          "count": 2
+        },
+        {
+          "company": "Example Co C",
+          "count": 1
+        },
+        {
+          "company": "Example Co D",
+          "count": 1
+        }
+      ],
+      "locations": [
+        {
+          "city": "Bengaluru",
+          "count": 8
+        },
+        {
+          "city": "Chennai",
+          "count": 5
+        }
+      ],
+      "stated_salaries": [
+        4.5,
+        6,
+        8
+      ]
+    },
+    "history": [
+      {
+        "as_of": "2026-10-28",
+        "fresher": {
+          "min": 3,
+          "max": 6
+        },
+        "mid": {
+          "min": 6,
+          "max": 12
+        },
+        "senior": {
+          "min": 12,
+          "max": 25
+        }
+      },
+      {
+        "as_of": "2026-11-28",
+        "fresher": {
+          "min": 3.5,
+          "max": 6.5
+        },
+        "mid": {
+          "min": 6,
+          "max": 12
+        },
+        "senior": {
+          "min": 12,
+          "max": 25
+        }
+      }
+    ]
+  },
+  {
+    "role": "Software Developer",
+    "summary": "Designs, builds and fixes the software behind apps and websites. Most entry roles start with one language, version control and a small team.",
+    "education": [
+      "B.E./B.Tech in CS/IT, or BCA/MCA",
+      "Strong projects can matter more than the degree"
+    ],
+    "must_have_skills": [
+      "One core language (Java, Python, JS)",
+      "Data structures",
+      "Git",
+      "SQL"
+    ],
+    "nice_to_have_skills": [
+      "System design basics",
+      "Cloud (AWS/Azure)"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 3.5,
+        "max": 9
+      },
+      "mid": {
+        "min": 9,
+        "max": 22
+      },
+      "senior": {
+        "min": 22,
+        "max": 45
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co A",
+        "level": "fresher",
+        "salary_lpa": 4
+      },
+      {
+        "company": "Example Co D",
+        "level": "mid",
+        "salary_lpa": 14
+      },
+      {
+        "company": "Example Co E",
+        "level": "senior",
+        "salary_lpa": 32
+      }
+    ],
+    "sources": [],
+    "career_path": [
+      "Trainee",
+      "Developer",
+      "Senior Developer",
+      "Tech Lead"
+    ],
+    "confidence": "demo",
+    "updated": "2026-11-24"
+  },
+  {
+    "role": "Data Scientist",
+    "summary": "Builds models that predict or classify things, such as churn, demand or fraud, and explains the results to non-technical teams.",
+    "education": [
+      "B.Tech plus a strong maths base, or M.Sc/M.Tech in data science, stats or CS"
+    ],
+    "must_have_skills": [
+      "Python",
+      "Statistics",
+      "Machine learning basics",
+      "SQL"
+    ],
+    "nice_to_have_skills": [
+      "Deep learning",
+      "MLOps",
+      "Cloud"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 5,
+        "max": 11
+      },
+      "mid": {
+        "min": 12,
+        "max": 25
+      },
+      "senior": {
+        "min": 25,
+        "max": 50
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co F",
+        "level": "fresher",
+        "salary_lpa": 8
+      },
+      {
+        "company": "Example Co G",
+        "level": "mid",
+        "salary_lpa": 18
+      },
+      {
+        "company": "Example Co H",
+        "level": "senior",
+        "salary_lpa": 38
+      }
+    ],
+    "sources": [],
+    "market": {
+      "as_of": "2026-11-28",
+      "n_listings": 18,
+      "n_with_skills": 15,
+      "top_skills": [
+        {
+          "skill": "Python",
+          "count": 9
+        },
+        {
+          "skill": "SQL",
+          "count": 7
+        },
+        {
+          "skill": "Git",
+          "count": 7
+        },
+        {
+          "skill": "Java",
+          "count": 6
+        }
+      ],
+      "n_with_exp": 16,
+      "fresher_friendly": 5,
+      "companies": [
+        {
+          "company": "Example Co E",
+          "count": 2
+        }
+      ],
+      "locations": [],
+      "stated_salaries": []
+    }
+  },
+  {
+    "role": "Digital Marketer",
+    "summary": "Gets a business found and chosen online through search, social media, email and ads, and tracks which efforts actually bring customers.",
+    "education": [
+      "Any degree; BBA, B.Com or media studies are common",
+      "Certifications such as Google Ads add credibility"
+    ],
+    "must_have_skills": [
+      "SEO basics",
+      "Social media",
+      "Google Analytics",
+      "Copywriting"
+    ],
+    "nice_to_have_skills": [
+      "Paid ads",
+      "Email automation"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 2.5,
+        "max": 4.5
+      },
+      "mid": {
+        "min": 5,
+        "max": 10
+      },
+      "senior": {
+        "min": 10,
+        "max": 20
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co I",
+        "level": "fresher",
+        "salary_lpa": 3.2
+      },
+      {
+        "company": "Example Co J",
+        "level": "mid",
+        "salary_lpa": 7
+      },
+      {
+        "company": "Example Co K",
+        "level": "senior",
+        "salary_lpa": 14
+      }
+    ],
+    "sources": []
+  },
+  {
+    "role": "Civil Engineer",
+    "summary": "Plans, designs and supervises buildings, roads, bridges and water systems. Early years are usually spent on site.",
+    "education": [
+      "B.E./B.Tech in Civil Engineering",
+      "M.Tech and PE/licence routes help in senior design roles"
+    ],
+    "must_have_skills": [
+      "AutoCAD",
+      "Site supervision",
+      "Estimation and costing",
+      "Building codes"
+    ],
+    "nice_to_have_skills": [
+      "STAAD.Pro / ETABS",
+      "Project scheduling (MS Project)"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 2.5,
+        "max": 4.5
+      },
+      "mid": {
+        "min": 5,
+        "max": 10
+      },
+      "senior": {
+        "min": 10,
+        "max": 22
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co L",
+        "level": "fresher",
+        "salary_lpa": 3.3
+      },
+      {
+        "company": "Example Co M",
+        "level": "mid",
+        "salary_lpa": 7.5
+      },
+      {
+        "company": "Example Co N",
+        "level": "senior",
+        "salary_lpa": 15
+      }
+    ],
+    "sources": []
+  },
+  {
+    "role": "Mechanical Engineer",
+    "summary": "Designs and improves machines, tools and production processes in industries such as automotive, manufacturing and energy.",
+    "education": [
+      "B.E./B.Tech in Mechanical Engineering",
+      "GATE and M.Tech open design and R&D roles"
+    ],
+    "must_have_skills": [
+      "SolidWorks or CATIA",
+      "Manufacturing processes",
+      "Thermodynamics",
+      "Problem solving"
+    ],
+    "nice_to_have_skills": [
+      "ANSYS / simulation",
+      "Lean and Six Sigma"
+    ],
+    "salary_lpa": {
+      "fresher": {
+        "min": 2.5,
+        "max": 5
+      },
+      "mid": {
+        "min": 5,
+        "max": 11
+      },
+      "senior": {
+        "min": 11,
+        "max": 24
+      }
+    },
+    "companies": [
+      {
+        "company": "Example Co O",
+        "level": "fresher",
+        "salary_lpa": 3.6
+      },
+      {
+        "company": "Example Co P",
+        "level": "mid",
+        "salary_lpa": 8
+      },
+      {
+        "company": "Example Co Q",
+        "level": "senior",
+        "salary_lpa": 16
+      }
+    ],
+    "sources": []
+  }
+]
