@@ -2,7 +2,7 @@
 
 **Real careers. Clear pay. Better choices.**
 
-[Website](https://careerhelp.meghnadutta2006.workers.dev/) · [Demo video](https://your-demo-video-url.example)
+[Website](https://careerhelp.meghnadutta2006.workers.dev/) · [Demo video](https://drive.google.com/file/d/19M78qfiHK0zVtDfyz5q9G4Li-s37XVwy/view?usp=drive_link)
 
 Career-Help is a data-informed career guide for people exploring jobs in India. It combines researched role pages, estimated salary ranges, skills and hiring snapshots with interactive Launch Kits and printable PDFs.
 

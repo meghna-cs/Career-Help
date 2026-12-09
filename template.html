@@ -410,17 +410,18 @@ details summary{cursor:pointer;color:var(--b2);font-weight:700;font-size:.9rem;m
 .sk:hover{border-color:rgba(123,148,255,.65);background:rgba(123,148,255,.1)}
 .sk.on{background:linear-gradient(115deg,rgba(61,90,254,.35),rgba(123,148,255,.18));border-color:rgba(123,148,255,.65);color:#fff}
 .skill-filter{position:relative;margin:12px 0 10px}
-.skill-filter summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(123,148,255,.3);border-radius:12px;background:rgba(255,255,255,.035);color:var(--tx);font-size:.86rem;font-weight:700;cursor:pointer;list-style:none}
+.skill-filter summary{display:inline-flex;align-items:center;gap:10px;width:fit-content;max-width:100%;padding:10px 12px;border:1px solid rgba(123,148,255,.3);border-radius:12px;background:rgba(255,255,255,.035);color:var(--tx);font-size:.86rem;font-weight:700;cursor:pointer;list-style:none}
 .skill-filter summary::-webkit-details-marker{display:none}
-.skill-filter summary::after{content:"⌄";color:var(--b2);font-size:1.05rem;line-height:1;transition:transform .2s}
-.skill-filter[open] summary::after{transform:rotate(180deg)}
-.skill-filter-count{margin-left:auto;color:var(--mu);font-size:.75rem;font-weight:600}
+.skill-filter summary::after{content:"";width:7px;height:7px;margin:0 2px 3px 1px;border-right:2px solid var(--b2);border-bottom:2px solid var(--b2);transform:rotate(45deg);transition:transform .2s}
+.skill-filter[open] summary::after{transform:rotate(225deg)}
+.skill-filter-count{color:var(--mu);font-size:.75rem;font-weight:600}
 .skill-filter-panel{margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:rgba(8,12,34,.72)}
 .skill-filter-note{margin:0 0 8px;color:var(--mu);font-size:.74rem;line-height:1.35}
 .skill-filter-search{width:100%;margin-bottom:10px;font-size:.86rem}
 .skill-option-list{max-height:190px;overflow-y:auto;overscroll-behavior:contain}
 .skill-empty{margin:8px 0 0;color:var(--mu);font-size:.8rem}
 .selected-skills{display:grid;gap:7px;margin:12px 0}
+.selected-skills[hidden]{display:none}
 .selected-skills-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mu);font-size:.76rem;font-weight:700}
 .selected-skills-list{display:flex;flex-wrap:wrap;gap:6px}
 .selected-skills-empty{color:var(--mu);font-size:.8rem}
@@ -667,7 +668,7 @@ function matchInit() {
   const box = $("#mchips"), out = $("#mres"), T = ROLES.map(r => ({ r, t: roleTechSkills(r) })), freq = {};
   T.forEach(x => x.t.forEach(w => freq[w] = (freq[w] || 0) + 1));
   const opts = TECH_SKILLS.map(([skill]) => skill).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })), sel = new Set();
-  const search = $("#skill-search"), selected = $("#selected-chips"), clear = $("#clear-skills");
+  const search = $("#skill-search"), selected = $("#selected-chips"), selectedWrap = $("#selected-skills"), clear = $("#clear-skills");
   const label = w => w;
   const render = () => {
     const query = search.value.trim().toLowerCase();
@@ -676,6 +677,7 @@ function matchInit() {
     $("#skill-empty").hidden = visible.length > 0;
     $("#skill-filter-count").textContent = sel.size ? `${sel.size} selected` : `${opts.length} available`;
     selected.innerHTML = [...sel].map(w => `<span class="selected-skill">${esc(label(w))}<button type="button" data-remove="${esc(w)}" aria-label="Remove ${esc(label(w))}">×</button></span>`).join("");
+    selectedWrap.hidden = sel.size === 0;
     clear.hidden = sel.size === 0;
     if (!sel.size) {
       out.innerHTML = `<p class="match-empty">Select skills to see matching roles.</p>`;
