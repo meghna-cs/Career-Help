@@ -203,3 +203,26 @@ Generated output directories are excluded from version control. The research dat
 ## Data limitations
 
 Salary estimates and hiring snapshots are compiled from public sources and sampled search results. They are not a complete census of the job market and can vary by location, employer, experience, and source. Review cited sources and keep the site's limitations clear when publishing.
+
+
+Here’s a more natural version, like you’re showing the site to someone:
+
+**[Homepage]**  
+“Hey, this is Career-Help. If you’re trying to figure out what a career actually involves—and what it might pay—this is a place to start.”
+
+**[Scroll through roles]**  
+“You can browse different roles and compare estimated salaries for freshers, mid-level professionals, and senior roles.”
+
+**[Open a role page]**  
+“Let’s open Data Analyst. Here you can get a quick idea of the skills and education involved, see a possible career path, and check the sources behind the salary estimates.”
+
+**[Show the skill matcher]**  
+“If you’re not sure which role to look at, pick some skills you already have. Career-Help will suggest a few roles to explore.”
+
+**[Open a Launch Kit]**  
+“And if one catches your eye, there’s a Launch Kit to help you take the next step—with a study plan, project ideas, interview practice, and resume tools.”
+
+**[End on homepage]**  
+“That’s Career-Help: Real careers. Clear pay. Better choices.”
+
+**Optional small text at the end:** “Salary figures are estimates from public sources, not guarantees.”

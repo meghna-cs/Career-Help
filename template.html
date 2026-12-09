@@ -43,6 +43,10 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 .promo{padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#1b2791,#3550f0);font-size:.82rem;line-height:1.4;transition:transform .3s,box-shadow .3s}
 .promo:hover{transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(61,90,254,.9)}
 .promo b{display:block;font-size:.92rem}
+.skill-match-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(123,148,255,.28);border-radius:15px;background:linear-gradient(145deg,rgba(123,148,255,.12),rgba(255,255,255,.035));color:var(--tx);font-size:.82rem;font-weight:800;line-height:1.3;transition:background .2s,border-color .2s,transform .2s}
+.skill-match-link:hover{transform:translateY(-2px);border-color:rgba(123,148,255,.58);background:rgba(123,148,255,.14)}
+.skill-match-link span:last-child{margin-left:auto;color:var(--b2);font-size:1.05rem}
+.nav a.nav-match{display:none}
 main{min-width:0;outline:0}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
 .sp{flex:1}
@@ -187,7 +191,7 @@ td:last-child,th:last-child{text-align:right}tbody tr{transition:background .25s
 .role-intro,.role-growth{max-height:340px;overflow:hidden}
 @media (max-width:900px){
  .shell{grid-template-columns:1fr;padding:14px}
- .side{position:static;height:auto}.greet,.promo{display:none}
+ .side{position:static;height:auto}.greet,.promo,.skill-match-link{display:none}
  .nav{flex-direction:row;overflow-x:auto;flex:none}.nav a:hover{transform:none}
  .grid{grid-template-columns:1fr}.s2{grid-column:auto}
  .rowi{grid-template-columns:38px 1fr}.rowi .track,.rowi .num{grid-column:2}.rowi .num.e{text-align:left}
@@ -271,6 +275,10 @@ details summary{cursor:pointer;color:var(--b2);font-weight:700;font-size:.9rem;m
  .nav-kits b{font-size:.84rem;line-height:1.2}
  .nav-kits small{color:#c3ccff;font-size:.67rem;line-height:1.3}
  .nav-kits .nav-kit-arrow{margin-left:auto;color:#dbe2ff;font-size:1.05rem}
+ .nav a.nav-kits{margin-top:auto}
+ .nav a.nav-match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid rgba(45,212,191,.26);border-radius:14px;background:linear-gradient(115deg,rgba(45,212,191,.12),rgba(123,148,255,.1));color:#eafffb;font-size:.82rem;font-weight:800}
+ .nav a.nav-match:hover{background:linear-gradient(115deg,rgba(45,212,191,.2),rgba(123,148,255,.16))}
+ .nav a.nav-match span{color:#7ff3de;font-size:1rem}
  body.nav-open{overflow:hidden}
  .card{padding:14px;border-radius:16px}.grid{gap:10px}
  .card h3{margin-bottom:9px}
@@ -408,6 +416,7 @@ details summary{cursor:pointer;color:var(--b2);font-weight:700;font-size:.9rem;m
 .skill-filter[open] summary::after{transform:rotate(180deg)}
 .skill-filter-count{margin-left:auto;color:var(--mu);font-size:.75rem;font-weight:600}
 .skill-filter-panel{margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:rgba(8,12,34,.72)}
+.skill-filter-note{margin:0 0 8px;color:var(--mu);font-size:.74rem;line-height:1.35}
 .skill-filter-search{width:100%;margin-bottom:10px;font-size:.86rem}
 .skill-option-list{max-height:190px;overflow-y:auto;overscroll-behavior:contain}
 .skill-empty{margin:8px 0 0;color:var(--mu);font-size:.8rem}
@@ -438,6 +447,7 @@ details summary{cursor:pointer;color:var(--b2);font-weight:700;font-size:.9rem;m
   <button class="nav-scrim" id="nav-scrim" type="button" aria-label="Close navigation menu" hidden></button>
   <nav class="panel nav" id="nav" aria-label="Main navigation"></nav>
   <a class="promo" id="open-kits-sidebar" href="/"><b>Launch Kits</b><span id="pp"></span></a>
+  <a class="skill-match-link" href="/#match"><span>Which role fits your skills?</span><span aria-hidden="true">↓</span></a>
  </aside>
  <main id="app" tabindex="-1"></main>
 </div>
@@ -489,7 +499,7 @@ const today = new Date(), h = today.getHours();
 $("#hi").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 $("#greet-date").textContent = today.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
 $("#pp").textContent = (FREE_MODE ? `Free for a limited time. Pick a role and open its kit.` : `An interactive plan built from real job listings, ${PRICE} per role. Pick a role to see it.`);
-$("#nav").innerHTML = `<div class="nav-head"><div class="nav-heading"><small>CAREER-HELP</small><strong>Explore careers</strong><span>Find a path worth building</span></div><button class="nav-close" id="nav-close" type="button" aria-label="Close navigation menu">×</button></div><a href="/" data-id=""><i>⌂</i>Dashboard</a><div class="nav-roles">` + ROLES.map(r => `<a href="${U(slug(r.role))}" data-id="${slug(r.role)}"><i>${esc(ini(r))}</i>${esc(r.role)}</a>`).join("") + `</div>` + (FREE_MODE ? `<a class="nav-kits" id="open-kits-menu" href="/"><span class="nav-kit-copy"><b>Explore free Launch Kits</b><small>Workbooks, projects and interview practice</small></span><span class="nav-kit-arrow" aria-hidden="true">↗</span></a>` : "");
+$("#nav").innerHTML = `<div class="nav-head"><div class="nav-heading"><small>CAREER-HELP</small><strong>Explore careers</strong><span>Find a path worth building</span></div><button class="nav-close" id="nav-close" type="button" aria-label="Close navigation menu">×</button></div><a href="/" data-id=""><i>⌂</i>Dashboard</a><div class="nav-roles">` + ROLES.map(r => `<a href="${U(slug(r.role))}" data-id="${slug(r.role)}"><i>${esc(ini(r))}</i>${esc(r.role)}</a>`).join("") + `</div>` + (FREE_MODE ? `<a class="nav-kits" id="open-kits-menu" href="/"><span class="nav-kit-copy"><b>Explore free Launch Kits</b><small>Workbooks, projects and interview practice</small></span><span class="nav-kit-arrow" aria-hidden="true">↗</span></a>` : "") + `<a class="nav-match" href="/#match">Which role fits your skills?<span aria-hidden="true">↓</span></a>`;
 const mobileNav = matchMedia("(max-width: 900px)"), side = $(".side"), nav = $("#nav");
 const menuButton = $("#menu-toggle"), navScrim = $("#nav-scrim");
 const sideHead = $(".side-head"), mobileAction = $("#mobile-action");
@@ -591,31 +601,89 @@ const setNav = id => {
   if (on && nv.scrollWidth > nv.clientWidth && nv.scrollHeight <= nv.clientHeight + 4) nv.scrollLeft = on.offsetLeft - nv.clientWidth / 2 + on.clientWidth / 2;
 };
 
-const STOPS = new Set(["and", "for", "with", "the", "basic", "basics", "knowledge", "skills", "tools", "experience", "using", "understanding", "strong", "ability", "good", "such", "related", "concepts", "familiarity", "fundamentals", "problem", "solving", "communication", "critical", "thinking", "teamwork", "analytical", "effective", "insights", "management", "team", "work", "skill", "data", "design", "development", "systems", "analysis"]);
-const KEEP = new Set(["ai", "ml", "qa", "ui", "ux", "bi", "js", "go", "ci", "cd", "c#"]);
-const toks = r => new Set(((r.must_have_skills || []).concat(r.market && r.market.n_listings >= 5 ? r.market.top_skills.slice(0, 8).map(x => x.skill) : [])).join(" ").toLowerCase().match(/[a-z+#.]{2,}/g)?.filter(w => !STOPS.has(w) && (w.length > 2 || KEEP.has(w))) || []);
+const TECH_SKILLS = [
+  ["C", /(?:^|[^a-z0-9+#])c(?:$|[^a-z0-9+#])/i],
+  ["C++", /(?:^|[^a-z0-9])c\+\+(?:$|[^a-z0-9])/i],
+  ["C#", /(?:^|[^a-z0-9])c#(?:$|[^a-z0-9])/i],
+  ["Java", /\bjava\b/i],
+  ["Python", /\bpython\b/i],
+  ["JavaScript", /\bjavascript\b|\bjs\b/i],
+  ["TypeScript", /\btypescript\b/i],
+  ["SQL", /\bsql\b/i],
+  ["R", /(?:^|[^a-z0-9+#])r(?:$|[^a-z0-9+#])/i],
+  ["Go", /\bgo(?:lang)?\b/i],
+  ["Rust", /\brust\b/i],
+  ["PHP", /\bphp\b/i],
+  ["Ruby", /\bruby\b/i],
+  ["Kotlin", /\bkotlin\b/i],
+  ["Swift", /\bswift\b/i],
+  ["Bash", /\bbash\b/i],
+  ["PowerShell", /\bpowershell\b/i],
+  ["HTML", /\bhtml\b/i],
+  ["CSS", /\bcss\b/i],
+  ["React", /\breact\b/i],
+  ["Angular", /\bangular\b/i],
+  ["Node.js", /\bnode(?:\.js)?\b/i],
+  ["Git", /\bgit\b|version control/i],
+  ["GitHub Actions", /\bgithub actions\b/i],
+  ["Jenkins", /\bjenkins\b/i],
+  ["CI/CD", /\bci\s*\/\s*cd\b/i],
+  ["Linux", /\blinux\b/i],
+  ["Unix", /\bunix\b/i],
+  ["Networking", /\bnetwork(?:ing)?\b/i],
+  ["AWS", /\baws\b/i],
+  ["Azure", /\bazure\b/i],
+  ["GCP", /\bgcp\b|google cloud/i],
+  ["Docker", /\bdocker\b/i],
+  ["Kubernetes", /\bkubernetes\b/i],
+  ["Terraform", /\bterraform\b/i],
+  ["CloudFormation", /\bcloudformation\b/i],
+  ["Cloud", /\bcloud\b/i],
+  ["Automation", /\bautomation\b/i],
+  ["Scripting", /\bscripting\b/i],
+  ["Databases", /\bdatabase(?:s)?\b/i],
+  ["Excel", /\bexcel\b/i],
+  ["Data Visualization", /\bvisuali[sz]ation\b|\bpower bi\b|\btableau\b/i],
+  ["Power BI", /\bpower bi\b/i],
+  ["Tableau", /\btableau\b/i],
+  ["Statistics", /\bstatistic(?:s|al)?\b/i],
+  ["Machine Learning", /\bmachine learning\b/i],
+  ["Responsive Design", /\bresponsive design\b/i],
+  ["Security", /\bsecurity\b|cyber.?security/i],
+  ["Threat Detection", /\bthreat detection\b/i],
+  ["Incident Response", /\bincident response\b/i],
+  ["Vulnerability Assessment", /\bvulnerability assessment\b/i],
+  ["SIEM", /\bsiem\b|security information and event management/i],
+  ["Penetration Testing", /\bpenetration testing\b/i],
+  ["ISO 27001", /\biso\s*27001\b/i],
+  ["NIST", /\bnist\b/i]
+];
+const roleTechSkills = r => {
+  const market = r.market && r.market.n_listings >= 5 ? r.market.top_skills.map(x => x.skill) : [];
+  const source = [...(r.must_have_skills || []), ...(r.nice_to_have_skills || []), ...market].join(" | ");
+  return new Set(TECH_SKILLS.filter(([, pattern]) => pattern.test(source)).map(([skill]) => skill));
+};
 function matchInit() {
-  const box = $("#mchips"), out = $("#mres"), T = ROLES.map(r => ({ r, t: toks(r) })), freq = {};
+  const box = $("#mchips"), out = $("#mres"), T = ROLES.map(r => ({ r, t: roleTechSkills(r) })), freq = {};
   T.forEach(x => x.t.forEach(w => freq[w] = (freq[w] || 0) + 1));
-  const opts = Object.keys(freq).filter(w => freq[w] >= 2).sort((a, b) => freq[b] - freq[a]).slice(0, 24), sel = new Set();
-  if (opts.length < 4) { $("#match").remove(); return; }
+  const opts = TECH_SKILLS.map(([skill]) => skill).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })), sel = new Set();
   const search = $("#skill-search"), selected = $("#selected-chips"), clear = $("#clear-skills");
-  const label = w => ({aws:"AWS",gcp:"GCP",sql:"SQL",python:"Python",linux:"Linux",unix:"Unix",bash:"Bash",azure:"Azure",api:"API",apis:"APIs",javascript:"JavaScript",typescript:"TypeScript",html:"HTML",css:"CSS"}[w] || w.replace(/\b[a-z]/g, c => c.toUpperCase()));
+  const label = w => w;
   const render = () => {
     const query = search.value.trim().toLowerCase();
     const visible = opts.filter(w => label(w).toLowerCase().includes(query));
     box.innerHTML = visible.map(w => `<button class="sk${sel.has(w) ? " on" : ""}" type="button" data-w="${esc(w)}" aria-pressed="${sel.has(w)}">${esc(label(w))}</button>`).join("");
     $("#skill-empty").hidden = visible.length > 0;
-    $("#skill-filter-count").textContent = sel.size ? `${sel.size} selected` : "Choose skills";
+    $("#skill-filter-count").textContent = sel.size ? `${sel.size} selected` : `${opts.length} available`;
     selected.innerHTML = [...sel].map(w => `<span class="selected-skill">${esc(label(w))}<button type="button" data-remove="${esc(w)}" aria-label="Remove ${esc(label(w))}">×</button></span>`).join("");
     clear.hidden = sel.size === 0;
     if (!sel.size) {
       out.innerHTML = `<p class="match-empty">Select skills to see matching roles.</p>`;
       return;
     }
-    const rank = T.map(x => ({ r: x.r, n: [...x.t].filter(w => sel.has(w)).length, miss: [...x.t].filter(w => !sel.has(w) && freq[w] >= 2).slice(0, 3), tot: x.t.size }))
+    const rank = T.map(x => ({ r: x.r, n: [...x.t].filter(w => sel.has(w)).length, miss: [...x.t].filter(w => !sel.has(w)).sort((a, b) => (freq[b] || 0) - (freq[a] || 0)).slice(0, 3), tot: x.t.size }))
       .filter(x => x.n).sort((a, b) => b.n / b.tot - a.n / a.tot).slice(0, 5);
-    out.innerHTML = rank.length ? rank.map(x => `<a class="mr" href="${U(slug(x.r.role))}"><span><b>${esc(x.r.role)}</b><small>${x.miss.length ? "Next to learn: " + esc(x.miss.map(label).join(", ")) : "You already cover the common skills"}</small></span><b>${Math.round(100 * x.n / x.tot)}% match</b></a>`).join("") : `<p class="match-empty">No role matches those skills yet. Try adding another skill.</p>`;
+    out.innerHTML = rank.length ? rank.map(x => `<a class="mr" href="${U(slug(x.r.role))}"><span><b>${esc(x.r.role)}</b><small>${x.miss.length ? "Also used: " + esc(x.miss.map(label).join(", ")) : "You already cover the listed technical skills"}</small></span><b>${Math.round(100 * x.n / x.tot)}% match</b></a>`).join("") : `<p class="match-empty">No published tech role currently lists those skills. Try another skill or combine them with a listed skill.</p>`;
   };
   box.addEventListener("click", e => {
     const b = e.target.closest("[data-w]"); if (!b) return;
@@ -671,7 +739,7 @@ function home() {
     <span><span class="stat-label"><span class="desktop-label">Top senior pay</span><span class="mobile-label">Senior max</span></span><span class="stat-value">₹<b data-v="${topR.salary_lpa.senior.max}">0</b> LPA</span></span></div></section>
    ${FREE_MODE ? `<section class="card buy buy-home rv s3"><div class="launch-copy"><span class="tagp">Free for a limited time</span><h2>Build your career plan</h2><p>Choose a role for a free workbook, with projects, interview practice and resume tools.</p><div class="launch-perk"><span class="check" aria-hidden="true">✓</span><span>Free to explore</span><span class="sep" aria-hidden="true">·</span><span>No sign-up required</span></div></div><button class="btn launch-btn" type="button" id="open-kits"><span>Explore free Launch Kits</span><span aria-hidden="true">↗</span></button></section>${launchKitDialog()}` : ""}
    <section class="card rv s3" id="roles"><div class="ch"><h2>All roles</h2><input id="q" type="search" placeholder="Search a role" aria-label="Search a role" autocomplete="off"></div><div class="role-columns"><span></span><span></span><span>Fresher pay</span><span>Pay range</span><span>Senior pay</span></div><div id="list" aria-live="polite" aria-label="Role results" tabindex="0"></div></section>
-   <section class="card rv s3" id="match"><div class="ch"><h2>Which role fits your skills?</h2></div><p class="note" style="margin:0 0 12px">Choose skills you already have to find roles that may fit. This is a rough guide, not a verdict.</p><details class="skill-filter" id="skill-filter"><summary><span>Filter skills</span><span class="skill-filter-count" id="skill-filter-count">Choose skills</span></summary><div class="skill-filter-panel"><input class="skill-filter-search" id="skill-search" type="search" placeholder="Search skills" aria-label="Filter available skills" autocomplete="off"><div class="skills skill-option-list" id="mchips" role="group" aria-label="Available skills"></div><p class="skill-empty" id="skill-empty" hidden>No skills match your search.</p></div></details><div class="selected-skills" id="selected-skills" aria-live="polite"><div class="selected-skills-head"><span>Selected skills</span><button class="skill-clear" id="clear-skills" type="button" hidden>Clear all</button></div><div class="selected-skills-list" id="selected-chips"></div></div><div id="mres" aria-live="polite"></div></section>
+   <section class="card rv s3" id="match"><div class="ch"><h2>Which role fits your skills?</h2></div><p class="note" style="margin:0 0 12px">Choose technical skills you already have to find roles that may fit. This is a rough guide, not a verdict.</p><details class="skill-filter" id="skill-filter"><summary><span>Filter skills</span><span class="skill-filter-count" id="skill-filter-count">Choose skills</span></summary><div class="skill-filter-panel"><p class="skill-filter-note">Common technical skills appear first. Search to browse the full list.</p><input class="skill-filter-search" id="skill-search" type="search" placeholder="Search technical skills" aria-label="Filter technical skills" autocomplete="off"><div class="skills skill-option-list" id="mchips" role="group" aria-label="Available technical skills"></div><p class="skill-empty" id="skill-empty" hidden>No skills match your search.</p></div></details><div class="selected-skills" id="selected-skills" aria-live="polite"><div class="selected-skills-head"><span>Selected skills</span><button class="skill-clear" id="clear-skills" type="button" hidden>Clear all</button></div><div class="selected-skills-list" id="selected-chips"></div></div><div id="mres" aria-live="polite"></div></section>
    <section class="source-summary rv s3"><h2>Research you can check</h2><div class="source-points">
     <div class="source-point"><h3>Grounded in public sources</h3><p>Salary reports, job listings and company pages shape each role guide.</p></div>
     <div class="source-point"><h3>Ranges, not promises</h3><p>Pay shifts with location, employer and experience, so we show a range.</p></div>
